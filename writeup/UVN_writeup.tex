@@ -1,0 +1,162 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{courier}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.2em}
+\setlength{\parskip}{2pt}
+\title{\vspace{-1.2cm}\textbf{Added vessel energy in South African hydrophone windows:\\ what a band-level window can and cannot tell}}
+\author{\"Omer Kiraz \quad (Zindi: \texttt{omerk1818})}
+\date{Underwater Vessel Noise Challenge (Zindi) --- research write-up, December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.6cm}
+\begin{abstract}\noindent
+The challenge target is an identity on observed cells, $y=\sum V/\sum X_{\mathrm{lin}}=1-\sum B/\sum X_{\mathrm{lin}}$: the share of window energy contributed by a controlled, VTUAD-derived addition $V$ on top of a real South African background $B$. We built a validation protocol that separates every shift a deployed estimator meets---new station, new day, new hull, unseen generator mechanism---using only the released recordings and VTUAD~v1.3.2, and measured each with a (site, day) block bootstrap. A 10-class posterior LightGBM on 101 gain-invariant physical cues reaches RMSE~0.103 (AUC~0.969) on held-out days of training stations and 0.180 on unseen stations with an unseen generator. New stations (+0.043) and unseen generators (+0.039) cost accuracy; new hulls cost nothing (+0.002, CI includes 0). On 11{,}316 real, unmodified held-out windows the model's false share is 0.002--0.148 by station. A per-window oracle bounds background interpolation from the window itself: even when the cells carrying the addition are known, re-estimating the background underneath from the window's other cells leaves RMSE~0.110; a blind version fails (0.43--0.52) because a few naturally loud minutes hold most of a real window's energy. We report what did not work, an explicit declaration of earlier leaderboard-informed experiments that are excluded from this method, and an uncalibrated, relative description of the released soundscapes, whose transient regime explains where level-based estimators fail ($r=0.95$ across stations).
+\end{abstract}
+
+\section{Problem and approach}
+Each window is 15 one-minute rows $\times$ 25 deci-decade bands (31.6\,Hz--7.9\,kHz) in the export's dB units, rounded to 0.1\,dB, with missing cells. The addition was built from VTUAD~v1.3.2 passages whose ``time trajectories, relative acoustic channel and energy were varied'' (starter notebook); the generator itself is not published and the test background periods are not in the training release. Our aim was therefore not a single score but \emph{measured transfer}: which parts of an estimator survive each kind of shift, and why the rest fails. The V18--V21 protocol below uses only the released South African (SA) recordings and VTUAD; the test file is read once, for inference, in the last cell.
+
+\section{Data}
+\textbf{Backgrounds.} 201{,}800 complete 15-minute windows from 10 SA stations (2015--2025; missing-cell rate 0.0099; per-station table in Appendix~B). Station coverage is very uneven: Richards Bay holds 133{,}250 windows over 748 days, Sea Point 486 windows over 3 days. A provenance check rebuilt 200/200 sampled windows exactly from the released parquet. \textbf{References.} 487 VTUAD clips (2{,}697 minutes, median 5 per clip, 11 vessel classes) converted with the organisers' own \texttt{minute\_band\_power} (maximum difference to our conversion 0.0\,dB); clips were grouped by hull (172 groups via the dataset metadata) so that no hull appears on both sides of a split.
+
+\section{Method}
+\textbf{Controlled additions.} We mix in linear energy on observed cells, $X=10\log_{10}(B+\alpha V)$, with $\alpha$ set so that the window has a drawn target share $q$, then round to 0.1\,dB. Because the organisers' generator is unknown we used four mechanistically different families: \emph{clip\_warp} (recorded VTUAD minute trajectories, time-warped and partly placed, smooth channel tilt/ripple), \emph{cpa\_resynth} (VTUAD spectrum re-propagated along a random closest-point-of-approach track with $N\log_{10}r$ spreading, Thorp absorption and an optional Lloyd-mirror dipole~\cite{ainslie2010}), \emph{stationary} (near-constant distant transit) and \emph{param\_ship} (a VTUAD-independent parametric source in the spirit of~\cite{wales2002} on a CPA track), plus a fifth, \emph{rough}, used only for validation (per-band 3\,dB channel roughness, dual sources, truncation). Released backgrounds receive a random gain offset with probability 0.3.
+
+\textbf{Cues and learners.} 101 cues in seven groups (temporal 40, spectral 29, coherence 10, excess 8, spectrally resolved excess 5, floor 5, concentration 4), all invariant to an overall gain. Model C is a LightGBM~\cite{ke2017} posterior over 10 share classes (zero and nine bins up to 0.97), temperature-scaled~\cite{guo2017} with temperatures fitted on other folds; model B is a regression on the same cues; model L adds 32 absolute-level cues to C. The decision layer turns the posterior into a share under a family of 20 priors on the target (zero fraction $\{0,0.1,0.25,0.4\}$ $\times$ five shapes of the added-to-background energy ratio), and selects the rule with the smallest maximum regret across that family. The family follows the official text that every test window contains an addition, while zero targets exist.
+
+\textbf{Validation protocol.} Four folds; each holds out a set of stations, about a quarter of the hull groups (42--44 of 172) and one generator family. Out-of-fold rows are grouped into layers that differ in one factor at a time (Table~\ref{tab:layers}). Selection uses the 24{,}000 rows with an unseen generator, on held-out stations \emph{and} on held-out days of training stations (the regime of unreleased test periods). Gates: the selected rule must beat the best constant overall and in every fold. All intervals are 95\% (site, day)-block bootstrap intervals, because minutes and windows within a day are not independent.
+
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Validation layers (pi0 view: generation prior, no re-weighting) and out-of-fold RMSE / AUC (AUC of the evidence score for $y>0$). 54{,}000 synthetic rows over four folds; V20 run.}\label{tab:layers}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Layer (rows) & New in this layer & C & L & B & Floor baseline\\
+\midrule
+in-domain (6k) & days & 0.103 / 0.969 & 0.101 / 0.970 & 0.110 / 0.914 & 0.537 / 0.548\\
+new station (6k) & stations & 0.146 / 0.936 & 0.161 / 0.936 & 0.156 / 0.857 & 0.514 / 0.567\\
+seen family (18k) & stations, hulls & 0.149 / 0.934 & 0.164 / 0.937 & 0.159 / 0.859 & 0.515 / 0.563\\
+unseen family (6k) & + generator & 0.188 / 0.884 & 0.193 / 0.898 & 0.193 / 0.822 & 0.509 / 0.559\\
+rough (6k) & + untrained generator & 0.172 / 0.921 & 0.183 / 0.919 & 0.181 / 0.837 & 0.500 / 0.633\\
+same station, new day (12k) & days, hulls, generator & 0.150 / 0.937 & 0.143 / 0.941 & 0.154 / 0.891 & 0.534 / 0.573\\
+\midrule
+selection rows (24k) & & 0.166 / 0.920 & 0.167 / 0.922 & 0.171 / 0.858 & 0.519 / 0.584\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results}
+\textbf{What costs accuracy.} Figure~\ref{fig:val}a decomposes the error. A new station costs +0.043 [0.034, 0.052] RMSE and an unseen generator family +0.039 [0.030, 0.049]; a never-trained generator +0.024 [0.017, 0.030]; a new station given an unseen generator +0.031 [0.019, 0.041]. A new hull group costs +0.002 [$-$0.004, 0.009]: the model does not memorise vessels. The selected rule (C) has a maximum regret of 0.026 over the prior family and a mean RMSE of 0.159, against 0.288 for the best constant, and beats the constant in every fold (0.123--0.198 vs 0.290--0.295).
+
+\textbf{Shrinkage.} Errors grow with the true share (Figure~\ref{fig:val}b): the mean bias is +0.057 on zero windows and $-$0.233 above 0.7. Per-station response slopes on positives are 0.62--0.73. This is the expected behaviour of a posterior mean when large shares are hard to tell apart, not a calibration fault: once the addition dominates, the remaining background is a small, poorly observed fraction of the energy.
+
+\textbf{Absolute level.} Adding 32 absolute-level cues (L) helps on held-out days of training stations ($-$0.0062 [$-$0.0085, $-$0.0039]) and hurts on unseen stations (+0.0081 [+0.0041, +0.0122]); pooled, the difference is +0.0017 [$-$0.0007, +0.0040]. Level information is station-specific.
+
+\textbf{Other hypotheses tested.} Spectral cues transfer as well as temporal ones (permutation importance ratio transfer/seen 1.05). Adding 41 real HearMyShip passages (3 vessels) to training increased transfer RMSE by 0.010 [0.007, 0.014]. A stack of C with blind decomposition cues (Section~\ref{sec:limits}) was worse on selection rows (+0.015 [0.013, 0.018]).
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{figs/fig1_validation.png}
+\caption{\textbf{Where the error comes from.} (a) RMSE increase of model C between validation layers that differ in one factor; 95\% (site, day)-block bootstrap intervals. (b) RMSE and mean bias of the selected rule by true-share bin on the 24{,}000 selection rows (bin sizes 11{,}984; 1{,}948; 1{,}427; 1{,}512; 1{,}847; 1{,}719; 3{,}563).}\label{fig:val}
+\end{figure}
+
+\textbf{Real recordings with no addition.} On 11{,}316 held-out, unmodified SA windows (truth 0 for the controlled-addition target), C predicts a mean share of 0.002--0.148 by station (Figure~\ref{fig:decomp}b). This is not explained by natural minute-to-minute variability: across the ten stations the correlation of false share with median $|\Delta_{1\,\mathrm{min}}|$ is $r=0.23$ [$-0.47$, 0.75]. St Francis (0.148) and Durban (0.113) are the hardest. Unmodified windows can contain real vessels, so part of this ``false'' share may be correct detection of vessel-like energy that is not the controlled addition.
+
+\section{The limit of estimating from the window alone}\label{sec:limits}
+Because $y=1-\sum B/\sum X$, the only unknown is the background energy underneath the addition. V21 regenerated the V20 validation rows with identical seeds (checked against the stored targets) and kept $B$ and $V$, which lets us bound estimators that re-construct the background from the window itself.
+\begin{itemize}
+\item \textbf{E0, $B$ known}: RMSE 0.0011, the 0.1\,dB rounding floor. The identity holds exactly.
+\item \textbf{E1, support known}: the cells where $V>0.1B$ are given; $B$ under them is interpolated in time from the same band's other cells of the same window. RMSE 0.110 overall, 0.028 for clip\_warp, 0.219 for stationary, 0.013 for shares $\le 0.05$ and 0.238 above 0.7 (Figure~\ref{fig:decomp}a). In our generators the addition covers on average 64\% of cells and about 10 of 15 minutes, so little clean background remains.
+\item \textbf{E2, blind}: support estimated from $X$ (cells more than $\tau$ dB above the band's 25th-percentile minute, optionally requiring broadband coherence). RMSE 0.43--0.52 for every variant. On real unmodified windows it attributes 0.08--0.98 of the energy to an addition, depending on variant and station.
+\end{itemize}
+E2 fails because a few naturally loud minutes hold most of a real window's linear energy, so ``energy above the quiet floor'' is dominated by natural events. At Cape Recife and Riy Banks, both from the 2024 deployment with 13\% missing cells, E2 attributes 0.94--0.98 of the energy to an addition; we have not isolated whether this is a property of those recordings or of their gaps. The learned model avoids this failure (0.002--0.004 there) because it was trained on real backgrounds with natural events as negatives. \emph{Practical consequence}: energy-share estimation from band-level windows needs a model of what the added source looks like, not only of how loud the window is.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{figs/fig2_decomposition.png}
+\caption{\textbf{Per-window decomposition.} (a) RMSE by true-share bin on the selection rows: learned model C (generation-prior view), oracle-support interpolation E1 (uses the true support; not a usable method) and blind decomposition E2 ($\tau=2$\,dB, broadband coherence). (b) Mean predicted share on real, unmodified held-out windows (truth 0), by station; $n$ = 11{,}316 windows. V21 run.}\label{fig:decomp}
+\end{figure}
+
+\section{Acoustic interpretation of the released soundscapes}\label{sec:soundscape}
+To describe the released recordings without claiming calibrated pressure or vessel counts, we summarised each station's ship band (63--200\,Hz, energy over six bands) relative to that station's own median, in the export units, and report level distributions rather than single averages~\cite{merchant2015}. Hours are UTC+2, assuming the export timestamps are UTC; uncertainty comes from resampling whole days (300 bootstrap draws).
+
+\textbf{Daily cycles.} Durban shows the largest contrast between the loudest and quietest hour in the ship band, 13.6\,dB [10.0, 19.9], loudest around 21:00 and quietest around 03:00 (Figure~\ref{fig:sound}a). Saldanha Bay (5.6\,dB, loudest 21:00), St Croix Island (5.3\,dB [4.0, 9.9]) and Richards Bay (4.2\,dB [2.7, 6.2], loudest at midnight) follow. Evening and night maxima in this band are also typical of fish choruses, so without AIS we do not attribute these cycles to traffic. (The interval of a max--min statistic is biased upward; read it as precision only.)
+
+\textbf{Transients.} We define a transient index as the share of windows whose loudest ship-band minute lies at least 6\,dB above that window's median minute. It ranges from 0.13 (St Croix Island) to 0.63 (Bird Island) at most stations, and reaches 0.998 and 1.000 at Cape Recife and Riy Banks, where the spread between windows is only 0.7--0.8\,dB (90th minus 50th percentile; 9.8--18.3\,dB elsewhere). A loud minute in every window with otherwise steady levels points to a recording pattern rather than traffic: both deployments miss 13.3\% of cells, the equivalent of two minutes per window. We have not verified the cause.
+
+\textbf{Link to estimation.} Across the ten stations, the transient index closely tracks the blind decomposition's false share ($r=0.95$ [0.80, 0.99], Spearman 0.89) but not that of the learned model ($r=-0.46$ [$-0.85$, 0.24]; Figure~\ref{fig:sound}b). An energy-based estimate of vessel-related energy at a station must therefore be read against that station's transient regime. The learned model has absorbed it from real negatives; a level-based estimator has not.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{figs/fig3_soundscape.png}
+\caption{\textbf{Released soundscapes (uncalibrated, relative).} (a) Hourly median ship-band level (63--200\,Hz) relative to each station's median, UTC+2; median over days of the day-hour mean. Fish Hoek and Sea Point (5 and 4 local days) are omitted because no hour is covered by 5 days. (b) Per station: transient index against the mean predicted share on real unmodified windows (truth 0) for the blind decomposition E2 and model C; labels are station numbers; Pearson $r$ over $n=10$ stations.}\label{fig:sound}
+\end{figure}
+
+\section{Transfer to the hidden test set, and declaration}
+The validation above measures how well we predict \emph{our} controlled additions. The organisers' additions are produced by an unpublished procedure, and any difference between theirs and ours is invisible to a validation built without test labels. Two observations frame this. First, the compliant rule selected here predicts a mean test share of 0.350 (evidence 0.913); it has not been used to tune anything. Second, for a $1-\mathrm{RMSE}$ metric the best affine rescaling of a prediction $p$ attains $1-\mathrm{sd}(y)\sqrt{1-\rho^2}$ with $\rho=\mathrm{corr}(p,y)$ (Figure~\ref{fig:ceiling}). Calibration therefore cannot raise a score beyond what the correlation with the hidden target allows; only a better match between training additions and the test generator can.
+
+\textbf{Declaration.} Before adopting the protocol above (V18 onward), we ran leaderboard-informed experiments: constant submissions to recover the target's first two public moments, and an affine rescaling of an earlier CNN (V6) derived from them, which moved its public score from 0.667 to 0.815. No per-example label was reconstructed, but these experiments used leaderboard feedback to set a scale, so we treat them as outside the inference-only rule and exclude them from this method. Appendix~A lists them. One of our two selected leaderboard entries is that historical file; the other is the compliant V21 rule. The moments are used here only to draw Figure~\ref{fig:ceiling}.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.6\textwidth]{figs/fig4_ceiling.png}
+\caption{\textbf{Correlation ceiling of a $1-\mathrm{RMSE}$ score.} Best attainable score after affine rescaling as a function of the prediction's correlation with the test target; $\mathrm{sd}(y)=0.209$ from historical constant submissions (audit only, Appendix~A).}\label{fig:ceiling}
+\end{figure}
+
+\section{Conclusions}
+\begin{itemize}
+\item With only released data, transfer can be measured factor by factor. Stations and generator mechanisms cost accuracy; hull identity does not.
+\item Real unmodified windows are the essential control: false shares range from 0.002 to 0.148 between stations and are not predicted by natural variability.
+\item Energy-share estimation is limited by the background underneath the addition. Interpolating it from the window, even with an oracle that knows where the addition is, leaves RMSE~0.11; level-based blind estimators fail on real soundscapes.
+\item A simple per-station transient index explains where level-based estimators fail; it should accompany any station-level estimate of vessel-related energy.
+\item For organisers and users of such estimates: release (or describe) the addition generator, and report per-station zero controls with any estimate of vessel-related energy.
+\end{itemize}
+\textbf{Reproducibility and efficiency.} Two notebooks reproduce every number: V20 (full protocol, 37\,min on a 2-core Colab CPU, 3.2\,GB peak memory) and V21 (decomposition probe and stack, 10.8\,min reusing V20's fold models), plus a 2--4\,min soundscape notebook. Seeds, input hashes and a configuration hash keyed cache are written to each run's manifest; Python 3.13, NumPy 2.4.6, pandas 2.2.3, LightGBM 4.6.0, SciPy 1.16.3, scikit-learn 1.6.1, Matplotlib 3.10.0.
+
+\begin{thebibliography}{9}\small
+\bibitem{vtuad} H.~Yuan, W.~Wang, T.~Li, G.~Chen, L.~Zeng, S.~Liu. VTUAD: An AIS-Auto-Labeled Vessel-Type Underwater Acoustic Dataset Reconstructed from Ocean Networks Canada Archives, v1.3.2. Zenodo record 23037895. CC~BY~4.0.
+\bibitem{ainslie2010} M.~A.~Ainslie. \emph{Principles of Sonar Performance Modelling}. Springer, 2010.
+\bibitem{wales2002} S.~C.~Wales, R.~M.~Heitmeyer. An ensemble source spectra model for merchant ship-radiated noise. \emph{J. Acoust. Soc. Am.} 111(3):1211--1231, 2002.
+\bibitem{ke2017} G.~Ke et al. LightGBM: A highly efficient gradient boosting decision tree. \emph{NeurIPS} 30, 2017.
+\bibitem{guo2017} C.~Guo, G.~Pleiss, Y.~Sun, K.~Q.~Weinberger. On calibration of modern neural networks. \emph{ICML}, 2017.
+\bibitem{merchant2015} N.~D.~Merchant et al. Measuring acoustic habitats. \emph{Methods Ecol. Evol.} 6(3):257--265, 2015.
+\end{thebibliography}
+
+\appendix
+\section{Leaderboard-informed experiments (excluded from the method)}
+\begin{itemize}
+\item Constant submissions 0.00, 0.20 and 0.45 scored 0.7539, 0.7797 and 0.6179. They imply a public target mean of 0.130 and second moment 0.0606 (sd 0.209). These are aggregate quantities; no per-example label was reconstructed.
+\item Scaled copies of model predictions were submitted to measure their public correlation with the target (V6 CNN: 0.467). An affine map derived from these moments raised V6 from 0.667 to 0.815275. This file remains one of our two selected entries and is declared here.
+\item Two input-level searches were also run on the test inputs and are excluded: matching of test minute-rows to released SA rows (0 exact matches among 1.72M rows) and VTUAD template matching (0.2\% of test windows matched against 65--92\% in a positive control). A simulator search that compared generator settings with test-input statistics found no setting that reproduced them.
+\end{itemize}
+Nothing from these experiments enters the V18--V21 protocol: no prior, threshold, weight or selection was set from leaderboard feedback or test inputs.
+
+\section{Stations}
+\begin{center}\small
+\begin{tabular}{@{}lrrllrr@{}}
+\toprule
+Station & windows & days & first day & last day & missing & median $|\Delta_{1\,\mathrm{min}}|$ (dB)\\
+\midrule
+1 Richards Bay & 133{,}250 & 748 & 2017-05-09 & 2024-05-25 & 0.014 & 1.40\\
+2 Durban & 5{,}950 & 31 & 2025-10-28 & 2025-12-06 & 0.000 & 0.89\\
+3 Cape Recife & 456 & 19 & 2024-03-05 & 2024-03-23 & 0.133 & 1.00\\
+4 Bird Island & 6{,}300 & 66 & 2022-03-21 & 2024-06-29 & 0.000 & 2.88\\
+5 St Croix Island & 33{,}281 & 291 & 2022-04-05 & 2025-09-20 & 0.000 & 0.48\\
+6 Riy Banks & 317 & 14 & 2024-03-05 & 2024-04-05 & 0.133 & 0.52\\
+7 St Francis & 3{,}372 & 142 & 2015-04-21 & 2016-02-04 & 0.000 & 3.22\\
+9 Fish Hoek & 597 & 4 & 2021-09-09 & 2021-09-28 & 0.001 & 0.62\\
+10 Sea Point & 486 & 3 & 2018-10-11 & 2018-10-13 & 0.000 & 1.22\\
+13 Saldanha Bay & 17{,}791 & 103 & 2022-03-22 & 2023-05-29 & 0.001 & 1.13\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{External data}
+VTUAD v1.3.2 (Ocean Networks Canada archive, CC~BY~4.0): 487 vessel clips, converted to minute-level band energy with the organisers' function; used for all controlled additions. HearMyShip V1: 41 passages from 3 vessels, used only in one tested training arm that was rejected (Section~4). No other external data.
+\end{document}
