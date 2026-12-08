@@ -1,0 +1,481 @@
+site,band,hour,rel_db,n_days
+1 Richards Bay,ship,0,0.155,770
+1 Richards Bay,ship,1,-1.591,693
+1 Richards Bay,ship,2,-2.977,697
+1 Richards Bay,ship,3,-2.325,695
+1 Richards Bay,ship,4,-4.013,692
+1 Richards Bay,ship,5,-3.199,694
+1 Richards Bay,ship,6,-3.302,695
+1 Richards Bay,ship,7,-2.016,719
+1 Richards Bay,ship,8,-1.074,720
+1 Richards Bay,ship,9,-0.015,715
+1 Richards Bay,ship,10,-0.93,716
+1 Richards Bay,ship,11,-0.86,712
+1 Richards Bay,ship,12,-1.828,702
+1 Richards Bay,ship,13,-1.932,706
+1 Richards Bay,ship,14,-1.886,694
+1 Richards Bay,ship,15,-1.635,693
+1 Richards Bay,ship,16,-3.482,692
+1 Richards Bay,ship,17,-2.604,695
+1 Richards Bay,ship,18,-3.362,692
+1 Richards Bay,ship,19,-1.615,688
+1 Richards Bay,ship,20,-2.479,690
+1 Richards Bay,ship,21,-1.375,681
+1 Richards Bay,ship,22,-1.227,689
+1 Richards Bay,ship,23,-1.637,690
+1 Richards Bay,mid,0,-1.14,770
+1 Richards Bay,mid,1,-0.87,693
+1 Richards Bay,mid,2,-2.245,697
+1 Richards Bay,mid,3,-1.275,695
+1 Richards Bay,mid,4,-1.414,692
+1 Richards Bay,mid,5,-2.523,694
+1 Richards Bay,mid,6,-2.428,695
+1 Richards Bay,mid,7,-1.063,719
+1 Richards Bay,mid,8,0.942,720
+1 Richards Bay,mid,9,0.929,715
+1 Richards Bay,mid,10,-0.089,716
+1 Richards Bay,mid,11,-0.85,712
+1 Richards Bay,mid,12,-0.129,702
+1 Richards Bay,mid,13,0.184,706
+1 Richards Bay,mid,14,-1.017,694
+1 Richards Bay,mid,15,-1.111,693
+1 Richards Bay,mid,16,-1.455,692
+1 Richards Bay,mid,17,-0.855,695
+1 Richards Bay,mid,18,-1.52,692
+1 Richards Bay,mid,19,-0.955,688
+1 Richards Bay,mid,20,-2.633,690
+1 Richards Bay,mid,21,-0.899,681
+1 Richards Bay,mid,22,-0.371,689
+1 Richards Bay,mid,23,-0.298,690
+2 Durban,ship,0,-1.247,33
+2 Durban,ship,1,-1.959,31
+2 Durban,ship,2,-4.439,31
+2 Durban,ship,3,-6.678,31
+2 Durban,ship,4,-4.576,31
+2 Durban,ship,5,-6.198,31
+2 Durban,ship,6,-4.791,31
+2 Durban,ship,7,-2.902,31
+2 Durban,ship,8,-2.184,31
+2 Durban,ship,9,-2.454,31
+2 Durban,ship,10,0.05,31
+2 Durban,ship,11,1.377,31
+2 Durban,ship,12,-1.4,31
+2 Durban,ship,13,-0.999,31
+2 Durban,ship,14,-0.404,31
+2 Durban,ship,15,0.173,31
+2 Durban,ship,16,0.433,31
+2 Durban,ship,17,1.096,31
+2 Durban,ship,18,4.16,31
+2 Durban,ship,19,3.281,31
+2 Durban,ship,20,3.69,31
+2 Durban,ship,21,6.943,31
+2 Durban,ship,22,6.796,31
+2 Durban,ship,23,3.595,31
+2 Durban,mid,0,-1.819,33
+2 Durban,mid,1,-0.732,31
+2 Durban,mid,2,-2.187,31
+2 Durban,mid,3,-2.403,31
+2 Durban,mid,4,-2.021,31
+2 Durban,mid,5,-1.337,31
+2 Durban,mid,6,-0.518,31
+2 Durban,mid,7,-0.351,31
+2 Durban,mid,8,1.904,31
+2 Durban,mid,9,1.559,31
+2 Durban,mid,10,0.913,31
+2 Durban,mid,11,2.945,31
+2 Durban,mid,12,1.259,31
+2 Durban,mid,13,0.467,31
+2 Durban,mid,14,0.972,31
+2 Durban,mid,15,-0.003,31
+2 Durban,mid,16,0.593,31
+2 Durban,mid,17,0.502,31
+2 Durban,mid,18,1.262,31
+2 Durban,mid,19,1.591,31
+2 Durban,mid,20,1.032,31
+2 Durban,mid,21,2.889,31
+2 Durban,mid,22,2.565,31
+2 Durban,mid,23,-0.893,31
+3 Cape_Recife,ship,0,-0.179,19
+3 Cape_Recife,ship,1,-0.2,19
+3 Cape_Recife,ship,2,0.104,19
+3 Cape_Recife,ship,3,0.15,19
+3 Cape_Recife,ship,4,-0.366,19
+3 Cape_Recife,ship,5,-0.333,19
+3 Cape_Recife,ship,6,0.097,19
+3 Cape_Recife,ship,7,0.004,19
+3 Cape_Recife,ship,8,0.21,19
+3 Cape_Recife,ship,9,0.118,19
+3 Cape_Recife,ship,10,0.104,19
+3 Cape_Recife,ship,11,0.368,19
+3 Cape_Recife,ship,12,-0.175,19
+3 Cape_Recife,ship,13,0.072,19
+3 Cape_Recife,ship,14,0.135,19
+3 Cape_Recife,ship,15,-0.485,19
+3 Cape_Recife,ship,16,0.024,19
+3 Cape_Recife,ship,17,0.22,19
+3 Cape_Recife,ship,18,-0.172,19
+3 Cape_Recife,ship,19,0.289,19
+3 Cape_Recife,ship,20,-0.067,19
+3 Cape_Recife,ship,21,0.281,19
+3 Cape_Recife,ship,22,-0.328,19
+3 Cape_Recife,ship,23,0.003,19
+3 Cape_Recife,mid,0,-0.099,19
+3 Cape_Recife,mid,1,-0.228,19
+3 Cape_Recife,mid,2,-0.281,19
+3 Cape_Recife,mid,3,-0.311,19
+3 Cape_Recife,mid,4,-0.189,19
+3 Cape_Recife,mid,5,-0.226,19
+3 Cape_Recife,mid,6,-0.173,19
+3 Cape_Recife,mid,7,-0.013,19
+3 Cape_Recife,mid,8,-0.094,19
+3 Cape_Recife,mid,9,-0.022,19
+3 Cape_Recife,mid,10,0.038,19
+3 Cape_Recife,mid,11,0.023,19
+3 Cape_Recife,mid,12,0.053,19
+3 Cape_Recife,mid,13,0.184,19
+3 Cape_Recife,mid,14,0.093,19
+3 Cape_Recife,mid,15,0.198,19
+3 Cape_Recife,mid,16,0.354,19
+3 Cape_Recife,mid,17,0.224,19
+3 Cape_Recife,mid,18,0.316,19
+3 Cape_Recife,mid,19,0.181,19
+3 Cape_Recife,mid,20,0.122,19
+3 Cape_Recife,mid,21,-0.044,19
+3 Cape_Recife,mid,22,-0.001,19
+3 Cape_Recife,mid,23,-0.162,19
+4 Bird Island,ship,0,0.588,66
+4 Bird Island,ship,1,0.3,33
+4 Bird Island,ship,2,-0.481,33
+4 Bird Island,ship,3,0.307,33
+4 Bird Island,ship,4,-0.992,33
+4 Bird Island,ship,5,-2.767,33
+4 Bird Island,ship,6,-2.955,33
+4 Bird Island,ship,7,-3.005,33
+4 Bird Island,ship,8,3.11,33
+4 Bird Island,ship,9,0.92,33
+4 Bird Island,ship,10,1.606,33
+4 Bird Island,ship,11,1.394,33
+4 Bird Island,ship,12,1.823,33
+4 Bird Island,ship,13,0.905,33
+4 Bird Island,ship,14,0.6,33
+4 Bird Island,ship,15,-1.024,33
+4 Bird Island,ship,16,-0.86,33
+4 Bird Island,ship,17,0.871,33
+4 Bird Island,ship,18,-0.207,33
+4 Bird Island,ship,19,0.103,33
+4 Bird Island,ship,20,-1.905,33
+4 Bird Island,ship,21,-1.248,33
+4 Bird Island,ship,22,-0.627,33
+4 Bird Island,ship,23,0.419,33
+4 Bird Island,mid,0,-0.074,66
+4 Bird Island,mid,1,-0.171,33
+4 Bird Island,mid,2,-0.159,33
+4 Bird Island,mid,3,-0.306,33
+4 Bird Island,mid,4,-0.368,33
+4 Bird Island,mid,5,-0.415,33
+4 Bird Island,mid,6,-0.532,33
+4 Bird Island,mid,7,-0.532,33
+4 Bird Island,mid,8,0.546,33
+4 Bird Island,mid,9,0.187,33
+4 Bird Island,mid,10,0.147,33
+4 Bird Island,mid,11,-0.041,33
+4 Bird Island,mid,12,-0.275,33
+4 Bird Island,mid,13,0.333,33
+4 Bird Island,mid,14,0.107,33
+4 Bird Island,mid,15,0.324,33
+4 Bird Island,mid,16,0.577,33
+4 Bird Island,mid,17,0.894,33
+4 Bird Island,mid,18,1.13,33
+4 Bird Island,mid,19,1.339,33
+4 Bird Island,mid,20,-0.157,33
+4 Bird Island,mid,21,-0.073,33
+4 Bird Island,mid,22,-0.013,33
+4 Bird Island,mid,23,-0.318,33
+5 St Croix Island,ship,0,2.287,291
+5 St Croix Island,ship,1,-0.085,173
+5 St Croix Island,ship,2,-3.004,173
+5 St Croix Island,ship,3,-1.703,170
+5 St Croix Island,ship,4,-1.803,170
+5 St Croix Island,ship,5,-1.348,170
+5 St Croix Island,ship,6,-2.826,170
+5 St Croix Island,ship,7,-1.392,169
+5 St Croix Island,ship,8,1.245,176
+5 St Croix Island,ship,9,0.372,176
+5 St Croix Island,ship,10,-0.134,177
+5 St Croix Island,ship,11,0.773,177
+5 St Croix Island,ship,12,-0.253,177
+5 St Croix Island,ship,13,-0.773,177
+5 St Croix Island,ship,14,0.518,176
+5 St Croix Island,ship,15,1.708,175
+5 St Croix Island,ship,16,0.781,175
+5 St Croix Island,ship,17,1.08,175
+5 St Croix Island,ship,18,1.928,175
+5 St Croix Island,ship,19,1.051,175
+5 St Croix Island,ship,20,1.146,176
+5 St Croix Island,ship,21,0.242,175
+5 St Croix Island,ship,22,1.27,175
+5 St Croix Island,ship,23,0.25,174
+5 St Croix Island,mid,0,-0.111,291
+5 St Croix Island,mid,1,-2.023,173
+5 St Croix Island,mid,2,-1.654,173
+5 St Croix Island,mid,3,-1.789,170
+5 St Croix Island,mid,4,-2.722,170
+5 St Croix Island,mid,5,-1.89,170
+5 St Croix Island,mid,6,-1.553,170
+5 St Croix Island,mid,7,-1.809,169
+5 St Croix Island,mid,8,0.992,176
+5 St Croix Island,mid,9,1.259,176
+5 St Croix Island,mid,10,2.3,177
+5 St Croix Island,mid,11,3.802,177
+5 St Croix Island,mid,12,3.446,177
+5 St Croix Island,mid,13,2.764,177
+5 St Croix Island,mid,14,1.464,176
+5 St Croix Island,mid,15,1.399,175
+5 St Croix Island,mid,16,1.516,175
+5 St Croix Island,mid,17,2.074,175
+5 St Croix Island,mid,18,1.291,175
+5 St Croix Island,mid,19,0.533,175
+5 St Croix Island,mid,20,0.213,176
+5 St Croix Island,mid,21,-2.049,175
+5 St Croix Island,mid,22,-1.472,175
+5 St Croix Island,mid,23,-1.644,174
+6 Riy_Banks,ship,0,0.382,14
+6 Riy_Banks,ship,1,0.645,13
+6 Riy_Banks,ship,2,-0.038,14
+6 Riy_Banks,ship,3,-0.224,12
+6 Riy_Banks,ship,4,-0.286,14
+6 Riy_Banks,ship,5,0.079,14
+6 Riy_Banks,ship,6,0.204,14
+6 Riy_Banks,ship,7,-0.155,12
+6 Riy_Banks,ship,8,-0.257,13
+6 Riy_Banks,ship,9,-1.16,13
+6 Riy_Banks,ship,10,0.162,11
+6 Riy_Banks,ship,11,-0.01,14
+6 Riy_Banks,ship,12,-0.02,14
+6 Riy_Banks,ship,13,0.007,12
+6 Riy_Banks,ship,14,0.096,13
+6 Riy_Banks,ship,15,0.33,14
+6 Riy_Banks,ship,16,-0.701,14
+6 Riy_Banks,ship,17,0.239,12
+6 Riy_Banks,ship,18,-0.65,14
+6 Riy_Banks,ship,19,0.357,14
+6 Riy_Banks,ship,20,-0.722,13
+6 Riy_Banks,ship,21,0.153,14
+6 Riy_Banks,ship,22,-0.104,13
+6 Riy_Banks,ship,23,0.073,12
+6 Riy_Banks,mid,0,-0.039,14
+6 Riy_Banks,mid,1,-0.262,13
+6 Riy_Banks,mid,2,-0.208,14
+6 Riy_Banks,mid,3,-0.196,12
+6 Riy_Banks,mid,4,-0.245,14
+6 Riy_Banks,mid,5,-0.223,14
+6 Riy_Banks,mid,6,-0.058,14
+6 Riy_Banks,mid,7,0.118,12
+6 Riy_Banks,mid,8,0.065,13
+6 Riy_Banks,mid,9,-0.162,13
+6 Riy_Banks,mid,10,-0.209,11
+6 Riy_Banks,mid,11,-0.129,14
+6 Riy_Banks,mid,12,-0.031,14
+6 Riy_Banks,mid,13,0.121,12
+6 Riy_Banks,mid,14,0.247,13
+6 Riy_Banks,mid,15,0.241,14
+6 Riy_Banks,mid,16,0.468,14
+6 Riy_Banks,mid,17,0.633,12
+6 Riy_Banks,mid,18,0.728,14
+6 Riy_Banks,mid,19,0.087,14
+6 Riy_Banks,mid,20,0.236,13
+6 Riy_Banks,mid,21,0.284,14
+6 Riy_Banks,mid,22,-0.01,13
+6 Riy_Banks,mid,23,-0.028,12
+7 St_Francis,ship,0,0.194,140
+7 St_Francis,ship,1,0.474,140
+7 St_Francis,ship,2,-0.993,141
+7 St_Francis,ship,3,-0.366,141
+7 St_Francis,ship,4,-0.393,141
+7 St_Francis,ship,5,-0.079,140
+7 St_Francis,ship,6,-1.313,140
+7 St_Francis,ship,7,-0.086,140
+7 St_Francis,ship,8,0.611,140
+7 St_Francis,ship,9,0.037,140
+7 St_Francis,ship,10,-0.299,140
+7 St_Francis,ship,11,-0.122,140
+7 St_Francis,ship,12,-0.971,140
+7 St_Francis,ship,13,-1.119,140
+7 St_Francis,ship,14,-0.261,141
+7 St_Francis,ship,15,0.786,141
+7 St_Francis,ship,16,0.699,141
+7 St_Francis,ship,17,0.382,141
+7 St_Francis,ship,18,0.53,141
+7 St_Francis,ship,19,0.102,141
+7 St_Francis,ship,20,0.361,141
+7 St_Francis,ship,21,1.083,141
+7 St_Francis,ship,22,0.776,141
+7 St_Francis,ship,23,-0.287,140
+7 St_Francis,mid,0,-0.975,140
+7 St_Francis,mid,1,-2.017,140
+7 St_Francis,mid,2,-0.694,141
+7 St_Francis,mid,3,-0.789,141
+7 St_Francis,mid,4,-0.055,141
+7 St_Francis,mid,5,0.01,140
+7 St_Francis,mid,6,-0.16,140
+7 St_Francis,mid,7,0.743,140
+7 St_Francis,mid,8,1.402,140
+7 St_Francis,mid,9,0.936,140
+7 St_Francis,mid,10,0.196,140
+7 St_Francis,mid,11,-0.242,140
+7 St_Francis,mid,12,-0.737,140
+7 St_Francis,mid,13,0.314,140
+7 St_Francis,mid,14,1.242,141
+7 St_Francis,mid,15,0.999,141
+7 St_Francis,mid,16,0.027,141
+7 St_Francis,mid,17,1.158,141
+7 St_Francis,mid,18,-0.991,141
+7 St_Francis,mid,19,0.242,141
+7 St_Francis,mid,20,-0.166,141
+7 St_Francis,mid,21,0.686,141
+7 St_Francis,mid,22,-1.731,141
+7 St_Francis,mid,23,-0.984,140
+9 Fish Hoek,ship,0,,4
+9 Fish Hoek,ship,1,,3
+9 Fish Hoek,ship,2,,3
+9 Fish Hoek,ship,3,,3
+9 Fish Hoek,ship,4,,3
+9 Fish Hoek,ship,5,,3
+9 Fish Hoek,ship,6,,3
+9 Fish Hoek,ship,7,,3
+9 Fish Hoek,ship,8,,3
+9 Fish Hoek,ship,9,,3
+9 Fish Hoek,ship,10,,3
+9 Fish Hoek,ship,11,,4
+9 Fish Hoek,ship,12,,4
+9 Fish Hoek,ship,13,,4
+9 Fish Hoek,ship,14,,4
+9 Fish Hoek,ship,15,,3
+9 Fish Hoek,ship,16,,3
+9 Fish Hoek,ship,17,,3
+9 Fish Hoek,ship,18,,3
+9 Fish Hoek,ship,19,,3
+9 Fish Hoek,ship,20,,3
+9 Fish Hoek,ship,21,,3
+9 Fish Hoek,ship,22,,3
+9 Fish Hoek,ship,23,,3
+9 Fish Hoek,mid,0,,4
+9 Fish Hoek,mid,1,,3
+9 Fish Hoek,mid,2,,3
+9 Fish Hoek,mid,3,,3
+9 Fish Hoek,mid,4,,3
+9 Fish Hoek,mid,5,,3
+9 Fish Hoek,mid,6,,3
+9 Fish Hoek,mid,7,,3
+9 Fish Hoek,mid,8,,3
+9 Fish Hoek,mid,9,,3
+9 Fish Hoek,mid,10,,3
+9 Fish Hoek,mid,11,,4
+9 Fish Hoek,mid,12,,4
+9 Fish Hoek,mid,13,,4
+9 Fish Hoek,mid,14,,4
+9 Fish Hoek,mid,15,,3
+9 Fish Hoek,mid,16,,3
+9 Fish Hoek,mid,17,,3
+9 Fish Hoek,mid,18,,3
+9 Fish Hoek,mid,19,,3
+9 Fish Hoek,mid,20,,3
+9 Fish Hoek,mid,21,,3
+9 Fish Hoek,mid,22,,3
+9 Fish Hoek,mid,23,,3
+10 Sea Point,ship,0,,4
+10 Sea Point,ship,1,,3
+10 Sea Point,ship,2,,2
+10 Sea Point,ship,3,,2
+10 Sea Point,ship,4,,2
+10 Sea Point,ship,5,,2
+10 Sea Point,ship,6,,2
+10 Sea Point,ship,7,,2
+10 Sea Point,ship,8,,2
+10 Sea Point,ship,9,,2
+10 Sea Point,ship,10,,2
+10 Sea Point,ship,11,,2
+10 Sea Point,ship,12,,3
+10 Sea Point,ship,13,,3
+10 Sea Point,ship,14,,3
+10 Sea Point,ship,15,,3
+10 Sea Point,ship,16,,3
+10 Sea Point,ship,17,,3
+10 Sea Point,ship,18,,3
+10 Sea Point,ship,19,,2
+10 Sea Point,ship,20,,3
+10 Sea Point,ship,21,,3
+10 Sea Point,ship,22,,3
+10 Sea Point,ship,23,,3
+10 Sea Point,mid,0,,4
+10 Sea Point,mid,1,,3
+10 Sea Point,mid,2,,2
+10 Sea Point,mid,3,,2
+10 Sea Point,mid,4,,2
+10 Sea Point,mid,5,,2
+10 Sea Point,mid,6,,2
+10 Sea Point,mid,7,,2
+10 Sea Point,mid,8,,2
+10 Sea Point,mid,9,,2
+10 Sea Point,mid,10,,2
+10 Sea Point,mid,11,,2
+10 Sea Point,mid,12,,3
+10 Sea Point,mid,13,,3
+10 Sea Point,mid,14,,3
+10 Sea Point,mid,15,,3
+10 Sea Point,mid,16,,3
+10 Sea Point,mid,17,,3
+10 Sea Point,mid,18,,3
+10 Sea Point,mid,19,,2
+10 Sea Point,mid,20,,3
+10 Sea Point,mid,21,,3
+10 Sea Point,mid,22,,3
+10 Sea Point,mid,23,,3
+13 Saldhana Bay,ship,0,3.681,102
+13 Saldhana Bay,ship,1,1.497,88
+13 Saldhana Bay,ship,2,0.111,100
+13 Saldhana Bay,ship,3,-0.256,94
+13 Saldhana Bay,ship,4,0.635,94
+13 Saldhana Bay,ship,5,0.196,89
+13 Saldhana Bay,ship,6,0.99,93
+13 Saldhana Bay,ship,7,-0.388,92
+13 Saldhana Bay,ship,8,0.58,96
+13 Saldhana Bay,ship,9,3.163,93
+13 Saldhana Bay,ship,10,-0.233,99
+13 Saldhana Bay,ship,11,0.078,98
+13 Saldhana Bay,ship,12,1.718,90
+13 Saldhana Bay,ship,13,0.567,94
+13 Saldhana Bay,ship,14,-0.652,92
+13 Saldhana Bay,ship,15,-0.74,92
+13 Saldhana Bay,ship,16,-0.122,96
+13 Saldhana Bay,ship,17,2.547,96
+13 Saldhana Bay,ship,18,1.161,95
+13 Saldhana Bay,ship,19,0.404,93
+13 Saldhana Bay,ship,20,1.541,95
+13 Saldhana Bay,ship,21,4.877,92
+13 Saldhana Bay,ship,22,4.301,89
+13 Saldhana Bay,ship,23,4.778,95
+13 Saldhana Bay,mid,0,1.684,102
+13 Saldhana Bay,mid,1,1.557,88
+13 Saldhana Bay,mid,2,-0.92,100
+13 Saldhana Bay,mid,3,-0.2,94
+13 Saldhana Bay,mid,4,1.567,94
+13 Saldhana Bay,mid,5,0.179,89
+13 Saldhana Bay,mid,6,-0.686,93
+13 Saldhana Bay,mid,7,-1.225,92
+13 Saldhana Bay,mid,8,0.615,96
+13 Saldhana Bay,mid,9,1.328,93
+13 Saldhana Bay,mid,10,0.838,99
+13 Saldhana Bay,mid,11,0.588,98
+13 Saldhana Bay,mid,12,1.38,90
+13 Saldhana Bay,mid,13,0.985,94
+13 Saldhana Bay,mid,14,0.731,92
+13 Saldhana Bay,mid,15,1.731,92
+13 Saldhana Bay,mid,16,2.017,96
+13 Saldhana Bay,mid,17,2.365,96
+13 Saldhana Bay,mid,18,2.104,95
+13 Saldhana Bay,mid,19,1.822,93
+13 Saldhana Bay,mid,20,1.001,95
+13 Saldhana Bay,mid,21,2.33,92
+13 Saldhana Bay,mid,22,1.12,89
+13 Saldhana Bay,mid,23,2.444,95
